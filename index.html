@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Master64 – Chess academy</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,800&family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0a1430;--bg2:#10204a;--card:#152859;--ink:#f6f3ea;--mute:#a9b4d0;--gold:#e2b23d;--line:#2a3d73;--ok:#6fd3a0;--bad:#ff8a7a}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(1200px 500px at 80% -10%,#1b3270 0,transparent 60%),var(--bg);color:var(--ink);font:16px/1.6 "Instrument Sans",system-ui,sans-serif;min-height:100vh}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;line-height:1.1;margin:0 0 8px}a{color:inherit}
+.w{max-width:1060px;margin:0 auto;padding:0 20px}
+header{position:sticky;top:0;z-index:5;background:rgba(10,20,48,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header .w{display:flex;gap:4px;align-items:center;min-height:64px;flex-wrap:wrap}
+.logo{font:800 26px Fraunces,serif;text-decoration:none;margin-right:auto}.logo b{color:var(--gold)}
+nav{display:flex;gap:2px;flex-wrap:wrap}nav a{padding:8px 12px;border-radius:8px;text-decoration:none;color:var(--mute);font-size:15px;cursor:pointer}nav a:hover{background:var(--card);color:var(--ink)}
+.btn{display:inline-block;border:0;border-radius:10px;padding:10px 18px;font:600 15px "Instrument Sans",sans-serif;cursor:pointer;background:var(--gold);color:#1a1405;text-decoration:none;transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 8px 20px -8px var(--gold)}.btn.alt{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}.btn.sm{padding:6px 12px;font-size:13px}.btn:disabled{opacity:.5;cursor:default}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:44px;align-items:center;padding:52px 0 44px}
+.hero h1{font-size:clamp(38px,6vw,64px)}.hero p{color:var(--mute);font-size:19px;max-width:46ch;margin:18px 0 26px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.board{display:grid;grid-template-columns:repeat(8,1fr);aspect-ratio:1;border-radius:10px;overflow:hidden;box-shadow:0 0 0 3px var(--gold),0 30px 60px -20px #000c}
+.board i{display:grid;place-items:center;font-style:normal;font-size:clamp(16px,4vw,34px);background:var(--bg2);animation:sq .5s both;animation-delay:calc(var(--n)*16ms)}
+.board i.d{background:var(--card)}.board i.g{color:var(--gold)}
+@keyframes sq{from{opacity:0;transform:scale(.4) rotate(-12deg)}}
+.stats{display:flex;gap:32px;flex-wrap:wrap;padding:18px 0;border-block:1px solid var(--line);color:var(--mute);font-size:14px}.stats b{display:block;font:800 28px Fraunces,serif;color:var(--ink)}
+section{padding:36px 0}h2{font-size:clamp(26px,4vw,36px)}.sub{color:var(--mute);margin:0 0 18px;max-width:62ch}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px;margin:18px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:8px}
+a.card{text-decoration:none}.grid .card{transition:transform .2s,border-color .2s}.grid .card:hover{transform:translateY(-3px);border-color:var(--gold)}
+.tag{align-self:flex-start;background:var(--gold);color:#1a1405;font:600 12px "Instrument Sans",sans-serif;padding:2px 9px;border-radius:5px}
+.m{color:var(--mute);font-size:14px}.ok{color:var(--ok);font-weight:600}.bad{color:var(--bad)}
+.price{font:800 22px Fraunces,serif}.foot{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:8px;gap:8px;flex-wrap:wrap}
+input,select,textarea{background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:9px 11px;font:15px "Instrument Sans",sans-serif;width:100%;margin:4px 0 10px;max-width:100%}
+td input,td select{margin:0;min-width:80px}input[type=checkbox],input[type=radio]{width:auto;margin:0 6px 0 0}
+label{display:block;font-size:14px;color:var(--mute)}.opt{border:1.5px solid var(--line);border-radius:10px;padding:10px 14px;margin:8px 0;cursor:pointer;color:var(--ink)}
+.opt:has(input:checked){border-color:var(--gold);background:var(--bg2)}
+.fl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:14px}.fl input,.fl select{width:auto;margin:0}
+.chip{border:0;border-radius:999px;padding:8px 14px;font:500 14px "Instrument Sans",sans-serif;cursor:pointer;background:var(--card);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}.chip.on{background:var(--gold);color:#1a1405;box-shadow:none}
+.tw{overflow-x:auto}table{border-collapse:collapse;width:100%;min-width:560px}td,th{padding:8px;border-bottom:1px solid var(--line);text-align:left;font-size:14px;vertical-align:top}
+iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:8px}
+.note{background:var(--card);border-left:4px solid var(--ok);padding:12px 14px;border-radius:6px;margin:12px 0}.note.warn{border-color:var(--gold)}
+#ov{position:fixed;inset:0;background:#050a19cc;display:none;align-items:center;justify-content:center;z-index:20;padding:12px}#ov.on{display:flex}
+#sh{background:var(--bg);border:1px solid var(--line);border-radius:14px;width:min(560px,100%);max-height:92vh;overflow:auto;padding:22px}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);background:var(--gold);color:#1a1405;padding:10px 18px;border-radius:10px;font-weight:600;opacity:0;pointer-events:none;transition:.25s;z-index:30}#toast.on{opacity:1;transform:translateX(-50%)}
+footer{border-top:1px solid var(--line);padding:24px 0;color:var(--mute);font-size:14px;margin-top:30px}
+
+.thumb{aspect-ratio:16/9;border-radius:10px;background:linear-gradient(135deg,#1b3270,#0f2150) center/cover;display:grid;place-items:center;font-size:46px;color:var(--gold);position:relative;overflow:hidden;margin-bottom:4px}
+.badge{position:absolute;top:8px;left:8px;background:var(--gold);color:#1a1405;font:700 12px "Instrument Sans",sans-serif;padding:3px 9px;border-radius:5px}.badge.sale{background:#ff6b57;color:#fff}
+.who{display:flex;align-items:center;gap:8px}
+.av{width:30px;height:30px;border-radius:50%;background:var(--bg2) center/cover;display:grid;place-items:center;font-size:14px;flex:none;border:1px solid var(--line);color:var(--gold)}
+.av.lg{width:104px;height:104px;font-size:44px;border:3px solid var(--gold)}
+.was{color:var(--mute);text-decoration:line-through;font:600 14px "Instrument Sans",sans-serif;margin-right:6px}
+.coachcard{text-align:center;align-items:center}.coachcard .tag{align-self:center}
+.sec-h{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;counter-reset:s}
+.steps .card{counter-increment:s}.steps .card:before{content:counter(s);width:34px;height:34px;border-radius:50%;background:var(--gold);color:#1a1405;font:800 18px Fraunces,serif;display:grid;place-items:center}
+.band{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:28px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+@media (max-width:760px){.hero{grid-template-columns:1fr}.board{max-width:340px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<header><div class="w"><a class="logo" href="#/">Master<b>64</b></a><nav id="nav"></nav></div></header>
+<main class="w" id="app"></main>
+<footer><div class="w">Master64 · The Sri Lankan Chess School for everyone. Live classes, courses and personal training with titled FIDE coaches.</div></footer>
+<div id="ov"><div id="sh" role="dialog" aria-modal="true"></div></div><div id="toast" role="status"></div>
+<script src="config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script>
+var C=window.M64||{};
+var $=function(s){return document.querySelector(s)};
+var esc=function(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})};
+function toast(m){var t=$("#toast");t.textContent=m;t.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(function(){t.classList.remove("on")},2600)}
+function modal(h){$("#sh").innerHTML=h;$("#ov").classList.add("on")}function closeModal(){$("#ov").classList.remove("on")}
+var configOk=C.SUPABASE_URL&&C.SUPABASE_KEY&&C.SUPABASE_KEY.indexOf("PASTE")<0;
+var sb=null,user=null,isAdmin=false,role=null,coachId=null,tab="orders",ctab="courses",fmt="all",tp="All";
+function isCoach(){return role==="coach"&&!!coachId}
+function rs(n){return"Rs. "+Number(n||0).toLocaleString("en-US")}
+function ed(tbl,id,col,v,type){return'<input data-tbl="'+tbl+'" data-id="'+id+'" data-col="'+col+'"'+(type==="n"?' type="number"':"")+' value="'+esc(v)+'">'}
+if(configOk&&window.supabase){sb=window.supabase.createClient(C.SUPABASE_URL,C.SUPABASE_KEY)}
+async function q(p){var r=await p;if(r.error)throw r.error;return r.data}
+async function loadUser(){user=null;isAdmin=false;role=null;coachId=null;if(!sb)return;
+ var r=await sb.auth.getSession();user=r.data&&r.data.session?r.data.session.user:null;
+ if(user){var p=await sb.from("profiles").select("role,coach_id").eq("id",user.id).maybeSingle();role=p.data?p.data.role:null;coachId=p.data?p.data.coach_id:null;isAdmin=role==="admin"}}
+function renderNav(){var l=[["#/","Courses"],["#/coaches","Coaches"]];if(user)l.push(["#/mine","My orders"]);if(isCoach())l.push(["#/coach","Coach desk"]);else l.push(["#/apply","Teach with us"]);if(isAdmin)l.push(["#/admin","Admin"]);
+ $("#nav").innerHTML=l.map(function(x){return'<a href="'+x[0]+'">'+x[1]+'</a>'}).join("")+(user?'<a data-act="out">Sign out</a>':'<a href="#/login">Sign in</a>')}
+function wa(m){return"https://wa.me/"+encodeURIComponent(C.WHATSAPP||"")+"?text="+encodeURIComponent(m)}
+var BOARD=["♜♞♝♛♚♝♞♜","♟♟♟♟♟♟♟♟","","","","","♙♙♙♙♙♙♙♙","♖♘♗♕♔♗♘♖"];
+function eff(x){var sp=Number(x.sale_price||0),p=Number(x.price||0);return sp>0&&sp<p?sp:p}
+function priceHtml(x){var e=eff(x);return(e<Number(x.price||0)?'<span class="was">'+rs(x.price)+"</span>":"")+rs(e)}
+function badgeOf(x){var b=x.badge;if(!b&&eff(x)<Number(x.price||0))b="Sale";return b?'<span class="badge'+(b==="Sale"?" sale":"")+'">'+esc(b)+"</span>":""}
+function thumb(x){var st=x.image_url?' style="background-image:url(\''+esc(x.image_url)+'\')"':"";return'<div class="thumb"'+st+">"+(x.image_url?"":"♞")+badgeOf(x)+"</div>"}
+function av(c,lg){c=c||{};var st=c.photo_url?' style="background-image:url(\''+esc(c.photo_url)+'\')"':"";return'<span class="av'+(lg?" lg":"")+'"'+st+">"+(c.photo_url?"":"♔")+"</span>"}
+function itemCard(x){var co=x.coaches||{};return'<a class="card" href="#/course/'+x.id+'">'+thumb(x)+'<span class="m">'+(x.format==="Live"?"Live on Zoom":"On-demand course")+" · "+esc(x.topic)+"</span><h3>"+esc(x.title)+'</h3><span class="who">'+av(co)+'<span class="m">'+esc(co.name)+(co.title?" · "+esc(co.title):"")+'</span></span><span class="m">'+esc(x.info)+'</span><div class="foot"><span class="price">'+priceHtml(x)+'</span><span class="btn sm">View</span></div></a>'}
+function coachCard(c,book){return'<div class="card coachcard">'+av(c,true)+'<span class="tag">'+esc(c.title)+"</span><h3>"+esc(c.name)+'</h3><span class="m">FIDE '+Number(c.rating||0)+" · "+esc(c.specialty)+"</span>"+(c.bio?'<span class="m">'+esc(c.bio)+"</span>":"")+(book?'<div class="foot" style="width:100%"><span class="price">'+rs(c.rate)+'<span class="m">/hr</span></span><button class="btn sm" data-act="book" data-i="'+c.id+'" data-n="'+esc(c.name)+'">Book training</button></div>':"")+"</div>"}
+function bsel(id,v){return'<select data-tbl="items" data-id="'+id+'" data-col="badge">'+["","New","Bestseller","Popular","Sale"].map(function(o){return'<option value="'+o+'"'+((v||"")===o?" selected":"")+">"+(o||"none")+"</option>"}).join("")+"</select>"}
+function upBtn(tbl,id,col,has,label){return'<label class="btn alt sm" style="display:inline-block;cursor:pointer;margin:0">'+(has?"Change ":"Add ")+label+'<input type="file" accept="image/*" data-up="'+tbl+'" data-id="'+id+'" data-col="'+col+'" hidden></label>'}
+var PAGES={
+home:async function(){
+ var items=await q(sb.from("items").select("*,coaches(name,title,photo_url)").eq("published",true).order("id"));
+ var coaches=await q(sb.from("coaches").select("*").order("id"));var feat=items.filter(function(x){return x.featured});
+ var topics=["All"].concat(Array.from(new Set(items.map(function(x){return x.topic}).filter(Boolean))));
+ var list=items.filter(function(x){return(tp==="All"||x.topic===tp)&&(fmt==="all"||x.format===fmt)});
+ var b="";for(var i=0;i<64;i++){var r=i>>3,c=i&7;b+='<i style="--n:'+i+'" class="'+((r+c)%2?"d ":"")+(r>3?"g":"")+'">'+(BOARD[r][c]||"")+"</i>"}
+ return'<div class="hero"><div><h1>The Sri Lankan Chess School for everyone</h1><p>Learn from titled FIDE coaches through live Zoom classes, structured video courses, and one-to-one training.</p><div class="cta"><a class="btn" href="#courses" data-act="scroll">Browse courses</a><a class="btn alt" href="#/coaches">Book a coach</a></div></div><div class="board" role="img" aria-label="Decorative chessboard">'+b+'</div></div>'+
+ '<div class="stats"><div><b>'+coaches.length+'</b>titled coaches</div><div><b>'+items.length+'</b>courses and classes</div><div><b>Zoom</b>live sessions</div></div>'+
+ (feat.length?'<section><h2>Featured</h2><p class="sub">Hand-picked by our coaches.</p><div class="grid">'+feat.map(itemCard).join("")+"</div></section>":"")+
+ '<section id="courses"><h2>Courses and classes</h2><p class="sub">Filter by topic or format. The first chapter of every course is a free preview.</p><div class="fl">'+
+ topics.map(function(t){return'<button class="chip '+(tp===t?"on":"")+'" data-act="tp" data-v="'+esc(t)+'">'+esc(t)+"</button>"}).join("")+"</div><div class=\"fl\">"+
+ [["all","All formats"],["Live","Live Zoom"],["Course","On-demand"]].map(function(f){return'<button class="chip '+(fmt===f[0]?"on":"")+'" data-act="fmt" data-v="'+f[0]+'">'+f[1]+"</button>"}).join("")+"</div>"+
+ (list.length?'<div class="grid">'+list.map(itemCard).join("")+"</div>":'<p class="sub">'+(items.length?"No matches. Clear a filter to see more.":"Courses are coming soon.")+"</p>")+"</section>"+
+ (coaches.length?'<section><div class="sec-h"><h2>Meet the coaches</h2><a class="m" href="#/coaches">All coaches and training →</a></div><div class="grid">'+coaches.slice(0,4).map(function(c){return coachCard(c,false)}).join("")+"</div></section>":"")+
+ '<section><h2>How it works</h2><div class="steps"><div class="card"><b>Choose a course or class</b><span class="m">Browse by topic, coach, or format. Every course has a free first chapter.</span></div><div class="card"><b>Pay and upload your slip</b><span class="m">Transfer to our account and upload the slip. We approve it quickly.</span></div><div class="card"><b>Start learning</b><span class="m">Your videos and Zoom links unlock under My orders.</span></div></div></section>'+
+ '<section><div class="band"><div><h3>Join the Master64 community</h3><span class="m">Free daily puzzles, PGN files, and early-bird offers.</span></div><div class="cta">'+(C.WHATSAPP_GROUP?'<a class="btn" target="_blank" rel="noopener" href="'+esc(C.WHATSAPP_GROUP)+'">Join WhatsApp</a>':'<a class="btn" target="_blank" rel="noopener" href="'+esc(wa("Hi Master64, I would like to join the community."))+'">Join on WhatsApp</a>')+(C.YOUTUBE_URL?'<a class="btn alt" target="_blank" rel="noopener" href="'+esc(C.YOUTUBE_URL)+'">Watch on YouTube</a>':"")+"</div></div></section>"},
+course:async function(id){
+ var x=await q(sb.from("items").select("*,coaches(name,title,photo_url)").eq("id",id).maybeSingle());if(!x)return"<p>Course not found.</p>";
+ var ch=await q(sb.from("chapters").select("*").eq("item_id",id).order("position"));
+ var has=isAdmin,pending=false;
+ if(user){var os=await q(sb.from("orders").select("status").eq("item_id",id).eq("user_id",user.id));
+  os.forEach(function(o){if(o.status==="approved")has=true;if(o.status==="pending")pending=true})}
+ var vids={};if(ch.length){var vs=await q(sb.from("chapter_videos").select("*").in("chapter_id",ch.map(function(c){return c.id})));vs.forEach(function(v){vids[v.chapter_id]=v.bunny_video_id})}
+ var zoom=null;if(has){var z=await q(sb.from("item_secrets").select("zoom_url").eq("item_id",id).maybeSingle());zoom=z&&z.zoom_url}
+ var co=x.coaches||{};
+ return'<section><a href="#/" class="m">← All courses</a><div style="max-width:560px;margin:12px 0 4px">'+thumb(x)+'</div><h1 style="margin-top:10px;font-size:clamp(30px,5vw,46px)">'+esc(x.title)+'</h1><p class="sub who">'+av(co)+"<span>"+esc(co.name)+(co.title?" ("+esc(co.title)+")":"")+" · "+esc(x.info)+"</span></p>"+
+ (zoom?'<div class="note">Zoom link: <a href="'+esc(zoom)+'" target="_blank" rel="noopener">'+esc(zoom)+"</a></div>":x.format==="Live"&&has?'<div class="note warn">Your Zoom link will appear here once the coach adds it.</div>':"")+
+ (pending?'<div class="note warn">Your payment is waiting for approval. Content unlocks as soon as it is approved.</div>':"")+
+ ch.map(function(c,i){var v=vids[c.id],open=has||c.is_free;
+  var body=open?(v&&C.BUNNY_LIBRARY?'<iframe loading="lazy" src="https://iframe.mediadelivery.net/embed/'+encodeURIComponent(C.BUNNY_LIBRARY)+"/"+encodeURIComponent(v)+'" allow="encrypted-media;picture-in-picture" allowfullscreen></iframe>':'<span class="m">Video coming soon.</span>'):'<span class="m">Locked until your payment is approved.</span>';
+  return'<div class="card" style="margin-bottom:10px"><b>'+(i+1)+". "+esc(c.title)+(c.is_free?' <span class="tag">Free preview</span>':"")+"</b>"+body+"</div>"}).join("")+
+ (has?"":'<div class="foot" style="margin-top:16px"><span class="price">'+priceHtml(x)+'</span><a class="btn" href="#/buy/'+x.id+'">Buy now</a></div>')+"</section>"},
+buy:async function(id){
+ if(!user)return'<section><h2>Sign in to continue</h2><p class="sub">You need an account to buy, so we can unlock your content.</p><a class="btn" href="#/login">Sign in or create account</a></section>';
+ var x=await q(sb.from("items").select("id,title,price,sale_price").eq("id",id).maybeSingle());if(!x)return"<p>Not found.</p>";
+ var pm=await q(sb.from("payment_methods").select("*").eq("enabled",true).order("id"));
+ if(!pm.length)return'<section><h2>Checkout</h2><p class="bad">No payment method is available yet. Please contact us on WhatsApp.</p></section>';
+ return'<section style="max-width:520px"><a href="#/course/'+x.id+'" class="m">← Back</a><h2 style="margin-top:8px">Checkout</h2><p class="sub">'+esc(x.title)+" · "+rs(eff(x))+"</p>"+
+ pm.map(function(p,i){return'<label class="opt"><input type="radio" name="pm" value="'+p.id+'" data-name="'+esc(p.name)+'"'+(i?"":" checked")+"> <b>"+esc(p.name)+'</b><br><span class="m">'+esc(p.instructions)+"</span></label>"}).join("")+
+ '<label>Payment slip or screenshot (image or PDF)<input type="file" id="slip" accept="image/*,.pdf"></label><p id="err" class="bad"></p><button class="btn" id="po" data-act="order" data-i="'+x.id+'">Place order</button></section>'},
+login:async function(){return'<section style="max-width:400px"><div class="card"><h2>Sign in</h2><label>Email<input id="em" type="email" autocomplete="email"></label><label>Password (6+ characters)<input id="pw" type="password" autocomplete="current-password"></label><p id="err" class="bad"></p><div class="fl"><button class="btn" data-act="signin">Sign in</button><button class="btn alt" data-act="signup">Create account</button></div></div></section>'},
+mine:async function(){
+ if(!user)return'<section><a class="btn" href="#/login">Sign in</a></section>';
+ var os=await q(sb.from("orders").select("*,items(title)").eq("user_id",user.id).order("id",{ascending:false}));
+ return'<section><h2>My orders</h2><p class="sub">Approved orders unlock the course or Zoom link.</p>'+(os.length?os.map(function(o){return'<div class="card" style="margin-bottom:10px"><b>'+esc(o.items&&o.items.title)+'</b><span class="m">Order #'+o.id+" · "+rs(o.amount)+" · "+esc(o.method)+'</span><span class="'+(o.status==="approved"?"ok":o.status==="rejected"?"bad":"m")+'">'+({pending:"Waiting for approval",approved:"Approved",rejected:"Rejected"}[o.status]||esc(o.status))+"</span>"+(o.status==="approved"?'<a class="btn sm" style="align-self:flex-start" href="#/course/'+o.item_id+'">Open</a>':"")+"</div>"}).join(""):'<p class="m">No orders yet.</p>')+"</section>"},
+coaches:async function(){
+ var cs=await q(sb.from("coaches").select("*").order("id"));
+ return'<section><h2>Personal training</h2><p class="sub">Book a one-to-one lesson with a titled coach. They reply on WhatsApp to agree a time.</p>'+(cs.length?'<div class="grid">'+cs.map(function(c){return coachCard(c,true)}).join("")+"</div>":'<p class="m">Coaches will be listed soon.</p>')+"</section>"},
+apply:async function(){
+ if(!user)return'<section style="max-width:520px"><h2>Teach with Master64</h2><p class="sub">Create an account or sign in first, then apply to become a coach.</p><a class="btn" href="#/login">Sign in or create account</a></section>';
+ if(isCoach())return'<section><h2>You are already a coach</h2><a class="btn" href="#/coach">Open Coach desk</a></section>';
+ var ex=await q(sb.from("coach_applications").select("*").eq("user_id",user.id).order("id",{ascending:false}));var last=ex[0];
+ if(last&&last.status==="pending")return'<section style="max-width:520px"><h2>Application received</h2><div class="note">Thanks, '+esc(last.name)+'. We will review your application and contact you on WhatsApp.</div></section>';
+ return'<section style="max-width:560px"><h2>Teach with Master64</h2><p class="sub">Titled coaches teach live classes and courses here. We handle sales and payments, and pay you weekly by bank transfer.</p>'+(last&&last.status==="rejected"?'<div class="note warn">Your last application was not approved. You can apply again.</div>':"")+
+ '<label>Full name<input id="an"></label><label>Chess title<select id="at">'+["GM","IM","FM","CM","WGM","WIM","WFM","WCM","Other"].map(function(t){return"<option>"+t+"</option>"}).join("")+'</select></label><label>FIDE rating<input id="ar" type="number"></label><label>Specialty (for example Openings)<input id="as"></label><label>WhatsApp number<input id="aw" inputmode="tel"></label><label>About you<textarea id="ab" rows="3"></textarea></label><p id="err" class="bad"></p><button class="btn" data-act="sendApp">Send application</button></section>'},
+coach:async function(){
+ if(!isCoach())return'<section><h2>Coach desk</h2><p class="sub">This area is for approved coaches.</p><a class="btn" href="#/apply">Apply to teach</a></section>';
+ var me=await q(sb.from("coaches").select("*").eq("id",coachId).maybeSingle())||{};
+ var tabs=[["courses","My courses"],["earn","Earnings"],["profile","Profile"]];
+ var h='<section><h2>Coach desk</h2><p class="sub">'+esc(me.name)+'</p><div class="fl">'+tabs.map(function(t){return'<button class="chip '+(ctab===t[0]?"on":"")+'" data-act="ctab" data-v="'+t[0]+'">'+t[1]+"</button>"}).join("")+"</div>";
+ if(ctab==="courses"){var its=await q(sb.from("items").select("*").eq("coach_id",coachId).order("id"));
+  var zs=its.length?await q(sb.from("item_secrets").select("*").in("item_id",its.map(function(x){return x.id}))):[];var zm={};zs.forEach(function(z){zm[z.item_id]=z.zoom_url});
+  h+=me.auto_publish?'<div class="note">You are a trusted coach, so your courses go live right away.</div>':'<div class="note warn">New courses and changes are checked by Master64 before students see them.</div>';
+  h+=its.length?'<div class="tw"><table><tr><th>Title</th><th>Price Rs.</th><th>Info / date</th><th>Topic</th><th>Zoom link</th><th>Status</th><th></th></tr>'+its.map(function(x){var stt=x.published?"Live":x.review_status==="rejected"?"Not approved":"Waiting for approval";return"<tr><td>"+ed("items",x.id,"title",x.title)+'<span class="m">'+esc(x.format)+"</span></td><td>"+ed("items",x.id,"price",x.price,"n")+"</td><td>"+ed("items",x.id,"info",x.info)+"</td><td>"+ed("items",x.id,"topic",x.topic)+"</td><td>"+(x.format==="Live"?'<input data-zoom="'+x.id+'" value="'+esc(zm[x.id]||"")+'" placeholder="Your Zoom link">':"—")+'</td><td class="'+(x.published?"ok":"m")+'">'+stt+"</td><td>"+upBtn("items",x.id,"image_url",x.image_url,"image")+' <button class="btn alt sm" data-act="chapters" data-i="'+x.id+'">Chapters</button> <button class="btn alt sm" data-act="del" data-t="items" data-i="'+x.id+'">Delete</button></td></tr>'}).join("")+"</table></div>":'<p class="m">You have no courses yet. Add your first one below.</p>';
+  h+='<h3 style="margin-top:22px">Add a course or live class</h3><div class="fl"><input id="ct" placeholder="Title"><input id="cp" type="number" placeholder="Price (Rs.)" style="width:120px"><input id="ci" placeholder="Info or date"><input id="ctp" placeholder="Topic (e.g. Endgame)"><select id="cf"><option value="Course">Course</option><option value="Live">Live class</option></select><button class="btn sm" data-act="coachAdd">Add</button></div>'}
+ if(ctab==="earn"){var os=await q(sb.from("orders").select("*,items(title)").eq("coach_id",coachId).eq("status","approved").order("id",{ascending:false}));var pays=await q(sb.from("payouts").select("*").eq("coach_id",coachId).order("id",{ascending:false}));
+  var earned=0,paid=0;os.forEach(function(o){earned+=Number(o.coach_share||0)});pays.forEach(function(p){paid+=Number(p.amount||0)});
+  h+='<div class="stats"><div><b>'+rs(earned)+'</b>earned</div><div><b>'+rs(paid)+'</b>paid to you</div><div><b>'+rs(earned-paid)+'</b>owed to you</div></div><p class="sub">Master64 keeps '+Number(me.commission_pct==null?30:me.commission_pct)+'% of each sale. Payouts are made weekly by bank transfer.</p>'+
+  (os.length?'<div class="tw"><table><tr><th>Order</th><th>Course</th><th>Sale</th><th>Your share</th></tr>'+os.map(function(o){return"<tr><td>#"+o.id+"</td><td>"+esc(o.items&&o.items.title)+"</td><td>"+rs(o.amount)+"</td><td>"+rs(o.coach_share)+"</td></tr>"}).join("")+"</table></div>":'<p class="m">No sales yet.</p>')+
+  (pays.length?'<h3 style="margin-top:20px">Payments to you</h3><div class="tw"><table><tr><th>Date</th><th>Amount</th><th>Reference</th></tr>'+pays.map(function(p){return"<tr><td>"+esc(p.paid_on)+"</td><td>"+rs(p.amount)+"</td><td>"+esc(p.reference)+"</td></tr>"}).join("")+"</table></div>":"")}
+ if(ctab==="profile"){var pr=await q(sb.from("coach_private").select("*").eq("coach_id",coachId).maybeSingle());
+  h+='<div style="max-width:520px"><div class="who" style="margin-bottom:12px">'+av(me,true)+upBtn("coaches",me.id,"photo_url",me.photo_url,"photo")+'</div><label>Name'+ed("coaches",me.id,"name",me.name)+'</label><label>Specialty'+ed("coaches",me.id,"specialty",me.specialty)+'</label><label>Short bio'+ed("coaches",me.id,"bio",me.bio)+'</label><label>Bank details for weekly payouts (only you and Master64 can see this)<textarea data-bank="1" rows="3">'+esc(pr&&pr.bank_details)+"</textarea></label></div>"}
+ return h+"</section>"},
+admin:async function(){
+ if(!user)return'<section><h2>Admin</h2><a class="btn" href="#/login">Sign in</a></section>';
+ if(!isAdmin)return'<section><h2>Admin</h2><p class="bad">This account is not an admin.</p></section>';
+ var tabs=[["orders","Orders"],["items","Courses"],["coaches","Coaches"],["apps","Applications"],["payouts","Payouts"],["pay","Payments"],["reqs","Requests"]];
+ var h='<section><h2>Admin</h2><div class="fl">'+tabs.map(function(t){return'<button class="chip '+(tab===t[0]?"on":"")+'" data-act="tab" data-v="'+t[0]+'">'+t[1]+"</button>"}).join("")+"</div>";
+ var ed=function(tbl,id,col,v,type){return'<input data-tbl="'+tbl+'" data-id="'+id+'" data-col="'+col+'"'+(type==="n"?' type="number"':"")+' value="'+esc(v)+'">'};
+ if(tab==="orders"){var os=await q(sb.from("orders").select("*,items(title)").order("id",{ascending:false}));
+  var urls={};await Promise.all(os.map(async function(o){if(o.slip_path){var r=await sb.storage.from("slips").createSignedUrl(o.slip_path,3600);urls[o.id]=r.data&&r.data.signedUrl}}));
+  h+=os.length?'<div class="tw"><table><tr><th>Order</th><th>Item</th><th>Method</th><th>Slip</th><th>Status</th><th></th></tr>'+os.map(function(o){return"<tr><td>#"+o.id+"</td><td>"+esc(o.items&&o.items.title)+" ("+rs(o.amount)+")</td><td>"+esc(o.method)+"</td><td>"+(urls[o.id]?'<a href="'+esc(urls[o.id])+'" target="_blank" rel="noopener">View slip</a>':"—")+"</td><td>"+esc(o.status)+"</td><td>"+(o.status==="pending"?'<button class="btn sm" data-act="dec" data-i="'+o.id+'" data-v="approved">Approve</button> <button class="btn alt sm" data-act="dec" data-i="'+o.id+'" data-v="rejected">Reject</button>':"")+"</td></tr>"}).join("")+"</table></div>":'<p class="m">No orders yet. New orders and slips appear here.</p>'}
+ if(tab==="items"){var its=await q(sb.from("items").select("*").order("id"));var cs=await q(sb.from("coaches").select("id,name").order("id"));var zs=await q(sb.from("item_secrets").select("*"));var zm={};zs.forEach(function(z){zm[z.item_id]=z.zoom_url});
+  var cname={};cs.forEach(function(c){cname[c.id]=c.name});var copts=cs.map(function(c){return'<option value="'+c.id+'">'+esc(c.name)+"</option>"}).join("");
+  h+='<div class="tw"><table><tr><th>Title</th><th>Price Rs.</th><th>Sale Rs.</th><th>Badge</th><th>Info / date</th><th>Topic</th><th>Zoom link</th><th>Featured</th><th>Shown</th><th></th></tr>'+its.map(function(x){return"<tr><td>"+ed("items",x.id,"title",x.title)+'<span class="m">'+esc(x.format)+" · "+esc(cname[x.coach_id]||"no coach")+(x.review_status&&x.review_status!=="approved"?" · <b>"+esc(x.review_status)+"</b>":"")+"</span>"+(x.review_status==="pending"?'<br><button class="btn sm" data-act="review" data-i="'+x.id+'" data-v="approved">Approve</button> <button class="btn alt sm" data-act="review" data-i="'+x.id+'" data-v="rejected">Reject</button>':"")+"</td><td>"+ed("items",x.id,"price",x.price,"n")+"</td><td>"+ed("items",x.id,"sale_price",x.sale_price,"n")+"</td><td>"+bsel(x.id,x.badge)+"</td><td>"+ed("items",x.id,"info",x.info)+"</td><td>"+ed("items",x.id,"topic",x.topic)+"</td><td>"+(x.format==="Live"?'<input data-zoom="'+x.id+'" value="'+esc(zm[x.id]||"")+'" placeholder="https://zoom.us/j/...">':"—")+'</td><td><input type="checkbox" data-tbl="items" data-id="'+x.id+'" data-col="featured"'+(x.featured?" checked":"")+'></td><td><input type="checkbox" data-tbl="items" data-id="'+x.id+'" data-col="published"'+(x.published?" checked":"")+"></td><td>"+upBtn("items",x.id,"image_url",x.image_url,"image")+" "+
+   '<button class="btn alt sm" data-act="chapters" data-i="'+x.id+'">Chapters</button> '+(x.format==="Live"?'<button class="btn alt sm" data-act="conv" data-i="'+x.id+'">Make course</button> ':"")+'<button class="btn alt sm" data-act="del" data-t="items" data-i="'+x.id+'">Delete</button></td></tr>'}).join("")+"</table></div>"+
+   '<h3 style="margin-top:22px">Add a course or live class</h3><div class="fl"><input id="nt" placeholder="Title"><input id="np" type="number" placeholder="Price (Rs.)" style="width:100px"><input id="ni" placeholder="Info or date"><input id="ntp" placeholder="Topic (e.g. Openings)"><select id="nc">'+copts+'</select><select id="nf"><option value="Course">Course</option><option value="Live">Live class</option></select><button class="btn sm" data-act="addItem">Publish</button></div>'}
+ if(tab==="coaches"){var cs2=await q(sb.from("coaches").select("*").order("id"));
+  h+='<div class="tw"><table><tr><th>Name</th><th>Title</th><th>Rating</th><th>Specialty</th><th>Short bio</th><th>Rate Rs./hr</th><th>Platform cut %</th><th>Trusted</th><th></th></tr>'+cs2.map(function(c){return"<tr><td>"+ed("coaches",c.id,"name",c.name)+"</td><td>"+ed("coaches",c.id,"title",c.title)+"</td><td>"+ed("coaches",c.id,"rating",c.rating,"n")+"</td><td>"+ed("coaches",c.id,"specialty",c.specialty)+"</td><td>"+ed("coaches",c.id,"bio",c.bio)+"</td><td>"+ed("coaches",c.id,"rate",c.rate,"n")+'</td><td>'+ed("coaches",c.id,"commission_pct",c.commission_pct,"n")+'</td><td><input type="checkbox" data-tbl="coaches" data-id="'+c.id+'" data-col="auto_publish"'+(c.auto_publish?" checked":"")+'></td><td>'+upBtn("coaches",c.id,"photo_url",c.photo_url,"photo")+' <button class="btn alt sm" data-act="del" data-t="coaches" data-i="'+c.id+'">Delete</button></td></tr>'}).join("")+'</table></div><p><button class="btn sm" data-act="addCoach">Add coach</button></p>'}
+ if(tab==="apps"){var ap=await q(sb.from("coach_applications").select("*").order("id",{ascending:false}));
+  h+=ap.length?ap.map(function(r){return'<div class="card" style="margin-bottom:10px"><b>'+esc(r.name)+" · "+esc(r.title)+" · FIDE "+Number(r.fide_rating||0)+'</b><span class="m">'+esc(r.specialty)+" · WhatsApp "+esc(r.whatsapp)+" · "+esc(r.email)+"</span><span>"+esc(r.bio)+'</span><span class="'+(r.status==="approved"?"ok":r.status==="rejected"?"bad":"m")+'">'+esc(r.status)+"</span>"+(r.status==="pending"?'<div class="fl"><button class="btn sm" data-act="appDec" data-i="'+r.id+'" data-v="approved">Approve as coach</button><button class="btn alt sm" data-act="appDec" data-i="'+r.id+'" data-v="rejected">Reject</button></div>':"")+"</div>"}).join(""):'<p class="m">No applications yet.</p>'}
+ if(tab==="payouts"){var cs3=await q(sb.from("coaches").select("id,name,commission_pct").order("id"));var all=await q(sb.from("orders").select("coach_id,coach_share,platform_share").eq("status","approved"));var pays=await q(sb.from("payouts").select("*").order("id",{ascending:false}));var banks=await q(sb.from("coach_private").select("*"));
+  var earned={},paid={},bank={},cn={},profit=0;cs3.forEach(function(c){cn[c.id]=c.name});all.forEach(function(o){profit+=Number(o.platform_share||0);if(o.coach_id)earned[o.coach_id]=(earned[o.coach_id]||0)+Number(o.coach_share||0)});pays.forEach(function(p){paid[p.coach_id]=(paid[p.coach_id]||0)+Number(p.amount||0)});banks.forEach(function(b){bank[b.coach_id]=b.bank_details});
+  h+='<div class="stats"><div><b>'+rs(profit)+'</b>Master64 profit, all time</div></div><p class="sub">Pay coaches by bank transfer each week, then record it here. Owed is earned minus already paid.</p><div class="tw"><table><tr><th>Coach</th><th>Earned</th><th>Paid</th><th>Owed</th><th>Bank details</th><th>Reference</th><th></th></tr>'+cs3.map(function(c){var e=earned[c.id]||0,p=paid[c.id]||0,o=e-p;return"<tr><td>"+esc(c.name)+'<br><span class="m">'+Number(c.commission_pct==null?30:c.commission_pct)+"% to Master64</span></td><td>"+rs(e)+"</td><td>"+rs(p)+"</td><td><b>"+rs(o)+"</b></td><td>"+esc(bank[c.id]||"—")+'</td><td><input id="pr'+c.id+'" placeholder="Bank reference"></td><td>'+(o>0?'<button class="btn sm" data-act="payout" data-i="'+c.id+'" data-v="'+o+'">Mark paid</button>':"")+"</td></tr>"}).join("")+"</table></div>"+
+  (pays.length?'<h3 style="margin-top:20px">Payout history</h3><div class="tw"><table><tr><th>Date</th><th>Coach</th><th>Amount</th><th>Reference</th></tr>'+pays.map(function(p){return"<tr><td>"+esc(p.paid_on)+"</td><td>"+esc(cn[p.coach_id])+"</td><td>"+rs(p.amount)+"</td><td>"+esc(p.reference)+"</td></tr>"}).join("")+"</table></div>":"")}
+ if(tab==="pay"){var pm=await q(sb.from("payment_methods").select("*").order("id"));
+  h+='<p class="sub">Students see the enabled methods at checkout. Put your bank details or wallet number in the instructions.</p><div class="tw"><table><tr><th>Name</th><th>Instructions shown to students</th><th>On</th><th></th></tr>'+pm.map(function(p){return"<tr><td>"+ed("payment_methods",p.id,"name",p.name)+"</td><td>"+ed("payment_methods",p.id,"instructions",p.instructions)+'</td><td><input type="checkbox" data-tbl="payment_methods" data-id="'+p.id+'" data-col="enabled"'+(p.enabled?" checked":"")+'></td><td><button class="btn alt sm" data-act="del" data-t="payment_methods" data-i="'+p.id+'">Delete</button></td></tr>'}).join("")+'</table></div><p><button class="btn sm" data-act="addPay">Add payment method</button></p>'}
+ if(tab==="reqs"){var rq=await q(sb.from("requests").select("*,coaches(name)").order("id",{ascending:false}));
+  h+=rq.length?rq.map(function(r){return'<div class="card" style="margin-bottom:10px"><b>'+esc(r.name)+" → "+esc(r.coaches&&r.coaches.name)+'</b><span class="m">WhatsApp: '+esc(r.whatsapp)+" · Level: "+esc(r.level)+"</span><span>"+esc(r.message)+"</span></div>"}).join(""):'<p class="m">No training requests yet.</p>'}
+ return h+"</section>"}};
+async function route(){
+ closeModal();
+ if(!configOk||!sb){$("#app").innerHTML='<section><div class="card"><h2>Almost ready</h2><p class="m">'+(!configOk?"Open <b>config.js</b> and paste your Supabase anon key between the quotes, then save and reload.":"The site could not load its database library. Check your internet connection and reload.")+"</p></div></section>";renderNav();return}
+ var h=(location.hash||"#/").replace(/^#\/?/,"").split("/"),p=h[0]||"home",id=h[1];
+ if(p==="courses")p="home";
+ $("#app").innerHTML='<p class="m" style="padding:30px 0">Loading…</p>';
+ try{$("#app").innerHTML=await(PAGES[p]||PAGES.home)(id);window.scrollTo(0,0)}
+ catch(e){$("#app").innerHTML='<section><div class="card"><b>Something went wrong</b><span class="m">'+esc(e&&e.message||e)+"</span></div></section>"}
+ renderNav()}
+async function reload(){var y=window.scrollY;var h=(location.hash||"#/").replace(/^#\/?/,"").split("/"),p=h[0]||"home";try{$("#app").innerHTML=await(PAGES[p]||PAGES.home)(h[1]);window.scrollTo(0,y)}catch(e){toast(e.message||"Error")}}
+function say(id,m){var e=$(id);if(e)e.textContent=m}
+async function doAuth(up){var em=$("#em").value.trim(),pw=$("#pw").value;say("#err","");if(!em||pw.length<6){say("#err","Enter your email and a password with 6 or more characters.");return}
+ try{var r=up?await sb.auth.signUp({email:em,password:pw}):await sb.auth.signInWithPassword({email:em,password:pw});
+  if(r.error){say("#err",r.error.message);return}
+  if(up&&!(r.data&&r.data.session)){$("#err").className="ok";say("#err","Account created. Check your email for a confirmation link, then sign in.");return}
+  await loadUser();location.hash="#/";renderNav();toast("Welcome")}catch(e){say("#err",e.message||String(e))}}
+async function placeOrder(id){say("#err","");var r=document.querySelector("input[name=pm]:checked"),f=$("#slip").files[0];
+ if(!f){say("#err","Choose your payment slip to continue.");return}
+ var btn=$("#po");btn.disabled=true;
+ try{var it=await q(sb.from("items").select("id,title,price,sale_price").eq("id",id).maybeSingle());
+  var path=user.id+"/"+Date.now()+"-"+f.name.replace(/[^\w.\-]/g,"_");
+  var up=await sb.storage.from("slips").upload(path,f);if(up.error)throw up.error;
+  var o=await q(sb.from("orders").insert({item_id:it.id,amount:eff(it),method:r.dataset.name,slip_path:path}).select().single());
+  $("#app").innerHTML='<section style="max-width:520px"><h2>Order received</h2><div class="note">Order <b>#'+o.id+'</b> · slip received. We will approve it shortly and your content will unlock under My orders.</div><a class="btn" target="_blank" rel="noopener" href="'+esc(wa("Hi Master64, I uploaded my payment slip for Order #"+o.id+" ("+it.title+")."))+'">Confirm on WhatsApp</a> <a class="btn alt" href="#/mine">My orders</a></section>'}
+ catch(e){say("#err",e.message||String(e));btn.disabled=false}}
+document.addEventListener("click",async function(e){
+ if(e.target===$("#ov"))return closeModal();
+ var t=e.target.closest("[data-act]");if(!t)return;var a=t.dataset.act,i=t.dataset.i,v=t.dataset.v;
+ try{
+ if(a==="out"){await sb.auth.signOut();await loadUser();location.hash="#/";renderNav();toast("Signed out")}
+ else if(a==="signin")doAuth(false);else if(a==="signup")doAuth(true);
+ else if(a==="scroll"){e.preventDefault();var el=$("#courses");if(el)el.scrollIntoView()}
+ else if(a==="tp"){tp=v;reload()}else if(a==="fmt"){fmt=v;reload()}else if(a==="tab"){tab=v;reload()}
+ else if(a==="order")placeOrder(i);
+ else if(a==="x")closeModal();
+ else if(a==="book"){if(!user){modal('<h3>Sign in first</h3><p class="m">You need an account to send a booking request.</p><a class="btn" href="#/login" data-act="x">Sign in</a>');return}
+  modal('<h3>Book '+esc(t.dataset.n)+'</h3><label>Your name<input id="bn"></label><label>WhatsApp number<input id="bp" inputmode="tel"></label><label>Level<select id="bl"><option>Beginner</option><option>Club player</option><option>Advanced</option></select></label><label>What do you want to work on?<textarea id="bm" rows="3"></textarea></label><p id="berr" class="bad"></p><div class="fl"><button class="btn" data-act="sendBook" data-i="'+esc(i)+'" data-n="'+esc(t.dataset.n)+'">Send request</button><button class="btn alt" data-act="x">Cancel</button></div>')}
+ else if(a==="sendBook"){var n=$("#bn").value.trim(),p=$("#bp").value.trim();if(!n||!p){say("#berr","Enter your name and WhatsApp number.");return}
+  await q(sb.from("requests").insert({coach_id:Number(i),name:n,whatsapp:p,level:$("#bl").value,message:$("#bm").value}));
+  modal('<h3>Request sent</h3><div class="note">The coach will contact you on WhatsApp to agree a time.</div><a class="btn" target="_blank" rel="noopener" href="'+esc(wa("Hi Master64, I would like personal training with "+t.dataset.n+". My name is "+n+"."))+'">Message us on WhatsApp</a> <button class="btn alt" data-act="x">Close</button>')}
+ else if(a==="dec"){var upd={status:v};
+  if(v==="approved"){var o=await q(sb.from("orders").select("amount,item_id").eq("id",Number(i)).maybeSingle());var it=await q(sb.from("items").select("coach_id").eq("id",o.item_id).maybeSingle());var pct=30,cid=null,amt=Number(o.amount||0);
+   if(it&&it.coach_id){var co=await q(sb.from("coaches").select("commission_pct").eq("id",it.coach_id).maybeSingle());cid=it.coach_id;pct=co&&co.commission_pct!=null?Number(co.commission_pct):30}
+   var plat=cid?Math.round(amt*pct/100):amt;upd.coach_id=cid;upd.platform_share=plat;upd.coach_share=amt-plat}
+  await q(sb.from("orders").update(upd).eq("id",Number(i)));toast("Order "+v);reload()}
+ else if(a==="ctab"){ctab=v;reload()}
+ else if(a==="review"){await q(sb.from("items").update({published:v==="approved",review_status:v}).eq("id",Number(i)));toast(v==="approved"?"Approved and live":"Rejected");reload()}
+ else if(a==="payout"){await q(sb.from("payouts").insert({coach_id:Number(i),amount:Number(v),reference:($("#pr"+i)||{}).value||""}));toast("Payout recorded");reload()}
+ else if(a==="sendApp"){var an=$("#an").value.trim(),aw=$("#aw").value.trim();if(!an||!aw){say("#err","Enter your name and WhatsApp number.");return}
+  await q(sb.from("coach_applications").insert({user_id:user.id,name:an,email:user.email,title:$("#at").value,fide_rating:Number($("#ar").value)||null,specialty:$("#as").value,bio:$("#ab").value,whatsapp:aw}));toast("Application sent");reload()}
+ else if(a==="appDec"){var app=await q(sb.from("coach_applications").select("*").eq("id",Number(i)).maybeSingle());
+  if(v==="approved"){var nc=await q(sb.from("coaches").insert({name:app.name,title:app.title,rating:app.fide_rating||0,specialty:app.specialty,bio:app.bio,rate:0,commission_pct:30,auto_publish:false,user_id:app.user_id}).select().single());
+   await q(sb.from("profiles").upsert({id:app.user_id,role:"coach",coach_id:nc.id}))}
+  await q(sb.from("coach_applications").update({status:v}).eq("id",Number(i)));toast(v==="approved"?"Coach approved":"Rejected");reload()}
+ else if(a==="coachAdd"){var ti2=$("#ct").value.trim();if(!ti2){toast("Enter a title");return}var live=$("#cf").value==="Live";
+  var row2=await q(sb.from("items").insert({title:ti2,price:Number($("#cp").value)||0,info:$("#ci").value,topic:$("#ctp").value||"General",format:$("#cf").value,coach_id:coachId,seats:live?20:null,published:false}).select().single());
+  if(!live)await q(sb.from("chapters").insert({item_id:row2.id,title:"Chapter 1",position:1,is_free:true}));
+  toast(row2.published?"Published":"Sent for approval");reload()}
+ else if(a==="conv"){await q(sb.from("items").update({format:"Course"}).eq("id",Number(i)));toast("Now an on-demand course");reload()}
+ else if(a==="del"){if(!t.dataset.armed){t.dataset.armed=1;t.textContent="Click again to delete";return}
+  await q(sb.from(t.dataset.t).delete().eq("id",Number(i)));toast("Deleted");reload()}
+ else if(a==="addItem"){var ti=$("#nt").value.trim();if(!ti){toast("Enter a title");return}
+  var isLive=$("#nf").value==="Live";var row=await q(sb.from("items").insert({title:ti,price:Number($("#np").value)||0,info:$("#ni").value,topic:$("#ntp").value||"General",coach_id:Number($("#nc").value)||null,format:$("#nf").value,seats:isLive?20:null,published:true}).select().single());
+  if(!isLive)await q(sb.from("chapters").insert({item_id:row.id,title:"Chapter 1",position:1,is_free:true}));
+  toast("Published");reload()}
+ else if(a==="addCoach"){await q(sb.from("coaches").insert({name:"New coach",title:"FM",rating:2200,specialty:"General",rate:40}));reload()}
+ else if(a==="addPay"){await q(sb.from("payment_methods").insert({name:"New method",kind:"bank",instructions:"Instructions",enabled:false}));reload()}
+ else if(a==="chapters")openChapters(Number(i));
+ else if(a==="addChap"){var cur=await q(sb.from("chapters").select("position").eq("item_id",Number(i)));
+  await q(sb.from("chapters").insert({item_id:Number(i),title:"New chapter",position:cur.length+1,is_free:false}));openChapters(Number(i))}
+ else if(a==="delChap"){await q(sb.from("chapters").delete().eq("id",Number(i)));openChapters(Number(t.dataset.item))}
+ }catch(err){toast(err.message||"Something went wrong")}});
+document.addEventListener("change",async function(e){var t=e.target;
+ try{
+ if(t.dataset.up){var f=t.files[0];if(!f)return;toast("Uploading…");var ext=(f.name.split(".").pop()||"jpg").toLowerCase().replace(/[^a-z0-9]/g,"")||"jpg";var path=t.dataset.up+"/"+t.dataset.id+"-"+Date.now()+"."+ext;
+  var up=await sb.storage.from("photos").upload(path,f,{contentType:f.type});if(up.error)throw up.error;
+  var url=sb.storage.from("photos").getPublicUrl(path).data.publicUrl;var u2={};u2[t.dataset.col]=url;await q(sb.from(t.dataset.up).update(u2).eq("id",Number(t.dataset.id)));toast("Saved");reload()}
+ else if(t.dataset.tbl){var val=t.type==="checkbox"?t.checked:t.type==="number"?Number(t.value):t.value;var u={};u[t.dataset.col]=val;await q(sb.from(t.dataset.tbl).update(u).eq("id",Number(t.dataset.id)));toast("Saved")}
+ else if(t.dataset.bank){await q(sb.from("coach_private").upsert({coach_id:coachId,bank_details:t.value}));toast("Saved")}
+ else if(t.dataset.zoom){await q(sb.from("item_secrets").upsert({item_id:Number(t.dataset.zoom),zoom_url:t.value}));toast("Zoom link saved")}
+ else if(t.dataset.vid){var cid=Number(t.dataset.vid);if(t.value.trim())await q(sb.from("chapter_videos").upsert({chapter_id:cid,bunny_video_id:t.value.trim()}));else await q(sb.from("chapter_videos").delete().eq("chapter_id",cid));toast("Video saved")}
+ }catch(err){toast(err.message||"Could not save")}});
+async function openChapters(id){var ch=await q(sb.from("chapters").select("*").eq("item_id",id).order("position"));var vs=ch.length?await q(sb.from("chapter_videos").select("*").in("chapter_id",ch.map(function(c){return c.id}))):[];var vm={};vs.forEach(function(v){vm[v.chapter_id]=v.bunny_video_id});
+ modal('<h3>Chapters</h3><p class="m">Paste each Bunny video ID. Tick "free" to make a chapter a public preview.</p>'+(ch.length?'<div class="tw"><table style="min-width:420px"><tr><th>Title</th><th>Bunny video ID</th><th>Free</th><th></th></tr>'+ch.map(function(c){return'<tr><td><input data-tbl="chapters" data-id="'+c.id+'" data-col="title" value="'+esc(c.title)+'"></td><td><input data-vid="'+c.id+'" value="'+esc(vm[c.id]||"")+'"></td><td><input type="checkbox" data-tbl="chapters" data-id="'+c.id+'" data-col="is_free"'+(c.is_free?" checked":"")+'></td><td><button class="btn alt sm" data-act="delChap" data-i="'+c.id+'" data-item="'+id+'">✕</button></td></tr>'}).join("")+"</table></div>":'<p class="m">No chapters yet.</p>')+'<div class="fl" style="margin-top:12px"><button class="btn sm" data-act="addChap" data-i="'+id+'">Add chapter</button><button class="btn alt sm" data-act="x">Done</button></div>')}
+document.addEventListener("keydown",function(e){if(e.key==="Escape")closeModal()});
+window.addEventListener("hashchange",route);
+(async function(){if(sb)await loadUser();route()})();
+</script></body></html>

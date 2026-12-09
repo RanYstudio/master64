@@ -85,6 +85,22 @@ nav{display:flex;gap:2px;flex-wrap:wrap}nav a{padding:8px 12px;border-radius:8px
 .ls-v{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.ls-v input{margin:0;flex:1;min-width:200px}
 .vs{font-size:13px;color:var(--mute);white-space:nowrap}.vs.ok{color:#6fd3a0}
 .ls-pv iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:10px;margin-top:4px}
+.udot{display:none;min-width:16px;height:16px;border-radius:8px;background:var(--gold);color:#1b1500;font:700 10px/16px Inter,sans-serif;text-align:center;margin-left:6px;padding:0 4px;vertical-align:middle;font-style:normal}
+.thr{display:flex;gap:12px;align-items:center;padding:14px 16px;background:var(--card);border:1px solid var(--line);border-radius:14px;margin-bottom:10px;color:var(--ink);text-decoration:none}
+.thr:hover{border-color:var(--gold)}.thr .tx{flex:1;min-width:0}.thr b{display:block}.thr .lt{display:block;color:var(--mute);font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.thr .tm{color:var(--mute);font-size:12px;text-align:right;display:grid;gap:6px;justify-items:end}.thr .un{width:10px;height:10px;border-radius:50%;background:var(--gold)}
+.ini{width:44px;height:44px;border-radius:50%;background:var(--bg2);border:1px solid var(--line);display:grid;place-items:center;font:600 17px Poppins,sans-serif;color:var(--gold);flex:none}
+.chat{max-width:760px;margin:0 auto}.chat-top{display:flex;gap:12px;align-items:center;margin-bottom:10px}.chat-top h3{margin:0;font-size:18px}
+.chat-box{display:flex;flex-direction:column;height:calc(100dvh - 250px);min-height:360px;background:var(--bg2);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.msgs{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:6px}
+.bub{max-width:80%;padding:9px 13px;border-radius:16px;font-size:15px;line-height:1.45;word-wrap:break-word;overflow-wrap:anywhere}
+.bub time{display:block;font-size:11px;opacity:.65;margin-top:3px;text-align:right}
+.bub.me{align-self:flex-end;background:var(--gold);color:#1b1500;border-bottom-right-radius:4px}
+.bub.th{align-self:flex-start;background:var(--card);border:1px solid var(--line);border-bottom-left-radius:4px}
+.dsep{align-self:center;font-size:12px;color:var(--mute);margin:10px 0 4px}
+.cmp{display:flex;gap:8px;padding:10px;border-top:1px solid var(--line);background:var(--bg);align-items:flex-end}
+.cmp textarea{flex:1;margin:0;resize:none;max-height:120px;min-height:44px}
+.chat-note{font-size:13px;color:var(--mute);margin:0 0 10px}@media(max-width:700px){.chat-box{height:calc(100dvh - 360px)}}
 .bd-bar{position:fixed;left:50%;bottom:18px;transform:translate(-50%,140px);background:#0f1d44;border:1px solid var(--gold);border-radius:14px;padding:10px 12px 10px 18px;display:flex;gap:16px;align-items:center;box-shadow:0 20px 40px -10px #000c;transition:transform .3s;z-index:20;white-space:nowrap}.bd-bar.on{transform:translate(-50%,0)}
 .bd-earn{margin-top:2px;padding:12px 14px;border-radius:10px;background:rgba(111,211,160,.08);color:#9fe3bf;font-size:14px}
 .bd-note{margin:0 0 16px}
@@ -149,8 +165,8 @@ async function q(p){var r=await p;if(r.error)throw r.error;return r.data}
 async function loadUser(){user=null;isAdmin=false;role=null;coachId=null;if(!sb)return;
  var r=await sb.auth.getSession();user=r.data&&r.data.session?r.data.session.user:null;
  if(user){var p=await sb.from("profiles").select("role,coach_id").eq("id",user.id).maybeSingle();role=p.data?p.data.role:null;coachId=p.data?p.data.coach_id:null;isAdmin=role==="admin"}}
-function renderNav(){var l=[["#/","Courses"],["#/coaches","Coaches"]];if(user)l.push(["#/mine","My orders"]);if(isCoach())l.push(["#/coach","Coach desk"]);else l.push(["#/apply","Teach with us"]);if(isAdmin)l.push(["#/admin","Admin"]);
- $("#nav").innerHTML=l.map(function(x){return'<a href="'+x[0]+'">'+x[1]+'</a>'}).join("")+(user?'<a data-act="out">Sign out</a>':'<a href="#/login">Sign in</a>')}
+function renderNav(){var l=[["#/","Courses"],["#/coaches","Coaches"]];if(user)l.push(["#/mine","My orders"]);if(user)l.push(["#/chats",'Messages<i class="udot" id="msgdot"></i>']);if(isCoach())l.push(["#/coach","Coach desk"]);else l.push(["#/apply","Teach with us"]);if(isAdmin)l.push(["#/admin","Admin"]);
+ $("#nav").innerHTML=l.map(function(x){return'<a href="'+x[0]+'">'+x[1]+'</a>'}).join("")+(user?'<a data-act="out">Sign out</a>':'<a href="#/login">Sign in</a>');setDot(UNR);pollUnread()}
 function wa(m){return"https://wa.me/"+encodeURIComponent(C.WHATSAPP||"")+"?text="+encodeURIComponent(m)}
 var HERO={t:[],n:0};
 var HMOVES=[["e2","e4","e4"],["e7","e5","e5"],["f1","c4","Bc4"],["b8","c6","Nc6"],["d1","h5","Qh5"],["g8","f6","Nf6"],["h5","f7","Qxf7#"]];
@@ -211,9 +227,35 @@ function thumbArt(x){var T=["N","Q","R","B","K","P"],k=T[Math.abs(Number(x.id)||
 function thumb(x){var has=!!x.image_url,st=has?' style="background-image:url(\''+esc(x.image_url)+'\')"':"";return'<div class="thumb'+(has?"":" art")+'"'+st+">"+(has?"":thumbArt(x))+badgeOf(x)+"</div>"}
 function av(c,lg){c=c||{};var st=c.photo_url?' style="background-image:url(\''+esc(c.photo_url)+'\')"':"";return'<span class="av'+(lg?" lg":"")+'"'+st+">"+(c.photo_url?"":'<svg viewBox="0 0 45 45" aria-hidden="true"><use href="#pc-wK" width="45" height="45"/></svg>')+"</span>"}
 function itemCard(x){var co=x.coaches||{};return'<a class="card" href="#/course/'+x.id+'">'+thumb(x)+'<span class="m">'+(x.format==="Live"?"Live on Zoom":"On-demand course")+" · "+esc(x.topic)+"</span><h3>"+esc(x.title)+'</h3><span class="who">'+av(co)+'<span class="m">'+esc(co.name)+(co.title?" · "+esc(co.title):"")+'</span></span><span class="m">'+esc(x.info)+'</span><div class="foot"><span class="price">'+priceHtml(x)+'</span><span class="btn sm">View</span></div></a>'}
-function coachCard(c,book){return'<div class="card coachcard">'+av(c,true)+'<span class="tag">'+esc(c.title)+"</span><h3>"+esc(c.name)+'</h3><span class="m">FIDE '+Number(c.rating||0)+" · "+esc(c.specialty)+"</span>"+(c.bio?'<span class="m">'+esc(c.bio)+"</span>":"")+(book?'<div class="foot" style="width:100%"><span class="price">'+rs(c.rate)+'<span class="m">/hr</span></span><button class="btn sm" data-act="book" data-i="'+c.id+'" data-n="'+esc(c.name)+'">Book training</button></div>':"")+"</div>"}
+function coachCard(c,book){return'<div class="card coachcard">'+av(c,true)+'<span class="tag">'+esc(c.title)+"</span><h3>"+esc(c.name)+'</h3><span class="m">FIDE '+Number(c.rating||0)+" · "+esc(c.specialty)+"</span>"+(c.bio?'<span class="m">'+esc(c.bio)+"</span>":"")+(book?'<div class="foot" style="width:100%"><span class="price">'+rs(c.rate)+'<span class="m">/hr</span></span><span class="fl" style="gap:8px;margin:0"><button class="btn alt sm" data-act="msg" data-i="'+c.id+'" data-n="'+esc(c.name)+'">Message</button><button class="btn sm" data-act="book" data-i="'+c.id+'" data-n="'+esc(c.name)+'">Book training</button></span></div>':"")+"</div>"}
 function bsel(id,v){return'<select data-tbl="items" data-id="'+id+'" data-col="badge">'+["","New","Bestseller","Popular","Sale"].map(function(o){return'<option value="'+o+'"'+((v||"")===o?" selected":"")+">"+(o||"none")+"</option>"}).join("")+"</select>"}
 function upBtn(tbl,id,col,has,label){return'<label class="btn alt sm" style="display:inline-block;cursor:pointer;margin:0">'+(has?"Change ":"Add ")+label+'<input type="file" accept="image/*" data-up="'+tbl+'" data-id="'+id+'" data-col="'+col+'" hidden></label>'}
+
+var UNR=0,CH={tid:0,last:0,timer:null};
+function setDot(n){UNR=n;var d=document.getElementById("msgdot");if(!d)return;d.style.display=n?"inline-block":"none";d.textContent=n>9?"9+":n}
+function mySide(t){if(!user)return null;if(t.student_id===user.id)return"student";if(isCoach()&&t.coach_id===coachId)return"coach";return null}
+function isUnread(t){var sd=mySide(t);if(!sd||!t.last_sender||t.last_sender===user.id)return false;var seen=sd==="student"?t.student_seen:t.coach_seen;return!seen||new Date(t.last_at)>new Date(seen)}
+async function pollUnread(){if(!sb||!user){setDot(0);return}try{var r=await sb.from("threads").select("*");var n=0;(r.data||[]).forEach(function(t){if(isUnread(t))n++});setDot(n)}catch(e){}}
+function stopChat(){if(CH.timer)clearInterval(CH.timer);CH={tid:0,last:0,timer:null}}
+function chT(d){var x=new Date(d);return x.toLocaleTimeString([], {hour:"2-digit",minute:"2-digit"})}
+function chD(d){var x=new Date(d),n=new Date(),y=new Date(Date.now()-864e5);if(x.toDateString()===n.toDateString())return"Today";if(x.toDateString()===y.toDateString())return"Yesterday";return x.toLocaleDateString([], {day:"numeric",month:"short",year:"numeric"})}
+function chShort(d){var x=new Date(d);return x.toDateString()===new Date().toDateString()?chT(d):x.toLocaleDateString([], {day:"numeric",month:"short"})}
+function chMsgs(ms){var h="";ms.forEach(function(m){var dk=new Date(m.created_at).toDateString();if(dk!==CH.day){CH.day=dk;h+='<div class="dsep">'+chD(m.created_at)+"</div>"}
+ var mine=CH.side?m.sender_id===user.id:m.sender_id===CH.th.student_id;
+ h+='<div class="bub '+(mine?"me":"th")+'" data-id="'+m.id+'">'+esc(m.body).replace(/\n/g,"<br>")+"<time>"+chT(m.created_at)+"</time></div>"});return h}
+function chAppend(ms){ms=ms.filter(function(m){return m.id>CH.last});if(!ms.length)return;var box=$("#msgs");if(!box)return;var near=box.scrollHeight-box.scrollTop-box.clientHeight<120;
+ box.insertAdjacentHTML("beforeend",chMsgs(ms));CH.last=ms[ms.length-1].id;if(near||ms.some(function(m){return m.sender_id===user.id}))box.scrollTop=box.scrollHeight}
+async function chSeen(){if(!CH.side)return;try{var o={};o[CH.side==="student"?"student_seen":"coach_seen"]=new Date().toISOString();await sb.from("threads").update(o).eq("id",CH.tid);pollUnread()}catch(e){}}
+async function chPoll(){if(!CH.tid||CH.busy)return;CH.busy=true;var id=CH.tid;try{var r=await sb.from("messages").select("*").eq("thread_id",id).gt("id",CH.last).order("id",{ascending:true});
+ if(CH.tid===id){var ms=r.data||[];if(ms.length){chAppend(ms);if(ms.some(function(m){return m.sender_id!==user.id}))chSeen()}}}catch(e){}CH.busy=false}
+async function chSend(){var ta=$("#cmt");if(!ta||!CH.tid||CH.sending)return;var b=ta.value.trim();if(!b)return;CH.sending=true;ta.value="";ta.style.height="";
+ try{var m=await q(sb.from("messages").insert({thread_id:CH.tid,body:b}).select().single());chAppend([m])}catch(e){ta.value=b;toast(e.message||"Could not send")}CH.sending=false;ta.focus()}
+async function startChat(coach,name,first){var ex=await q(sb.from("threads").select("id").eq("student_id",user.id).eq("coach_id",coach).maybeSingle());var id;
+ if(ex)id=ex.id;else{var n=await q(sb.from("threads").insert({coach_id:coach,student_name:name}).select().single());id=n.id}
+ await q(sb.from("messages").insert({thread_id:id,body:first}));return id}
+function chList(ts){if(!ts.length)return'<div class="card"><b>No conversations yet</b><span class="m">Open the Coaches page and tap <b>Message</b> on a coach to start one.</span><a class="btn" href="#/coaches">Find a coach</a></div>';
+ return ts.map(function(t){var sd=mySide(t),c=t.coaches||{},nm=sd==="student"?(c.title?c.title+" ":"")+(c.name||"Coach"):sd==="coach"?(t.student_name||"Student"):(t.student_name||"Student")+" → "+(c.name||"Coach");
+  var un=isUnread(t);return'<a class="thr" href="#/chat/'+t.id+'"><span class="ini">'+esc((nm.replace(/^(GM|IM|FM|CM|WGM|WIM|WFM|WCM) /,"")||"?").charAt(0).toUpperCase())+'</span><span class="tx"><b>'+esc(nm)+'</b><span class="lt">'+esc(t.last_text||"")+'</span></span><span class="tm">'+chShort(t.last_at)+(un?'<i class="un"></i>':"")+"</span></a>"}).join("")}
 var PAGES={
 home:async function(){
  var items=await q(sb.from("items").select("*,coaches(name,title,photo_url)").eq("published",true).order("id"));
@@ -331,10 +373,26 @@ build:async function(id,kind){
   '<div class="bd-grid"><div class="bd-main">'+basics+thumbC+priceC+lastC+'</div><aside class="bd-side"><div class="bd-sticky"><div><div class="m" style="margin-bottom:8px">How it looks on the site</div><div id="bd-pv"></div></div><div class="card bd-ck" id="bd-ck"></div></div></aside></div>'+
   '<div class="bd-bar" id="bd-bar"><span>You have unsaved changes</span><button class="btn sm" data-act="bdSave">Save changes</button></div></section>'},
 
+chats:async function(){
+ if(!user)return'<section style="max-width:520px"><h2>Messages</h2><p class="sub">Sign in to chat with coaches.</p><a class="btn" href="#/login">Sign in</a></section>';
+ var ts=await q(sb.from("threads").select("*,coaches(name,title,photo_url)").order("last_at",{ascending:false}));
+ return'<section style="max-width:760px"><h2>Messages</h2><p class="sub">'+(isAdmin&&!isCoach()?"All conversations (admin view).":"Your conversations with "+(isCoach()?"students.":"coaches."))+"</p>"+chList(ts)+"</section>"},
+chat:async function(id){
+ stopChat();
+ if(!user)return'<section style="max-width:520px"><h2>Messages</h2><p class="sub">Sign in to chat.</p><a class="btn" href="#/login">Sign in</a></section>';
+ var t=await q(sb.from("threads").select("*,coaches(name,title,photo_url)").eq("id",id).maybeSingle());
+ if(!t)return'<section style="max-width:520px"><h2>Chat not found</h2><a class="btn" href="#/chats">Back to messages</a></section>';
+ var sd=mySide(t),c=t.coaches||{},nm=sd==="coach"?(t.student_name||"Student"):sd==="student"?(c.title?c.title+" ":"")+c.name:(t.student_name||"Student")+" → "+c.name;
+ var ms=await q(sb.from("messages").select("*").eq("thread_id",t.id).order("id",{ascending:true}));
+ CH={tid:t.id,last:ms.length?ms[ms.length-1].id:0,timer:null,th:t,side:sd,day:""};
+ return'<section class="chat"><a href="#/chats" class="m">← All messages</a><div class="chat-top"><span class="ini">'+esc((nm.replace(/^(GM|IM|FM|CM|WGM|WIM|WFM|WCM) /,"")||"?").charAt(0).toUpperCase())+'</span><h3>'+esc(nm)+"</h3></div>"+
+ '<p class="chat-note">Keep bookings and payments on Master64 so you stay protected. Master64 staff can read chats to keep everyone safe.</p>'+
+ '<div class="chat-box"><div class="msgs" id="msgs">'+(ms.length?chMsgs(ms):'<p class="m" style="text-align:center;margin:auto">No messages yet. Say hello 👋</p>')+"</div>"+
+ (sd?'<div class="cmp"><textarea id="cmt" rows="1" maxlength="2000" placeholder="Write a message…"></textarea><button class="btn" data-act="chatSend">Send</button></div>':'<div class="cmp"><span class="m">Admin view (read only)</span></div>')+"</div></section>"},
 admin:async function(){
  if(!user)return'<section><h2>Admin</h2><a class="btn" href="#/login">Sign in</a></section>';
  if(!isAdmin)return'<section><h2>Admin</h2><p class="bad">This account is not an admin.</p></section>';
- var tabs=[["orders","Orders"],["items","Courses"],["coaches","Coaches"],["apps","Applications"],["payouts","Payouts"],["pay","Payments"],["reqs","Requests"]];
+ var tabs=[["orders","Orders"],["items","Courses"],["coaches","Coaches"],["apps","Applications"],["payouts","Payouts"],["pay","Payments"],["reqs","Requests"],["chats","Chats"]];
  var h='<section><h2>Admin</h2><div class="fl">'+tabs.map(function(t){return'<button class="chip '+(tab===t[0]?"on":"")+'" data-act="tab" data-v="'+t[0]+'">'+t[1]+"</button>"}).join("")+"</div>";
  var ed=function(tbl,id,col,v,type){return'<input data-tbl="'+tbl+'" data-id="'+id+'" data-col="'+col+'"'+(type==="n"?' type="number"':"")+' value="'+esc(v)+'">'};
  if(tab==="orders"){var os=await q(sb.from("orders").select("*,items(title)").order("id",{ascending:false}));
@@ -355,11 +413,12 @@ admin:async function(){
   (pays.length?'<h3 style="margin-top:20px">Payout history</h3><div class="tw"><table><tr><th>Date</th><th>Coach</th><th>Amount</th><th>Reference</th></tr>'+pays.map(function(p){return"<tr><td>"+esc(p.paid_on)+"</td><td>"+esc(cn[p.coach_id])+"</td><td>"+rs(p.amount)+"</td><td>"+esc(p.reference)+"</td></tr>"}).join("")+"</table></div>":"")}
  if(tab==="pay"){var pm=await q(sb.from("payment_methods").select("*").order("id"));
   h+='<p class="sub">Students see the enabled methods at checkout. Put your bank details or wallet number in the instructions.</p><div class="tw"><table><tr><th>Name</th><th>Instructions shown to students</th><th>On</th><th></th></tr>'+pm.map(function(p){return"<tr><td>"+ed("payment_methods",p.id,"name",p.name)+"</td><td>"+ed("payment_methods",p.id,"instructions",p.instructions)+'</td><td><input type="checkbox" data-tbl="payment_methods" data-id="'+p.id+'" data-col="enabled"'+(p.enabled?" checked":"")+'></td><td><button class="btn alt sm" data-act="del" data-t="payment_methods" data-i="'+p.id+'">Delete</button></td></tr>'}).join("")+'</table></div><p><button class="btn sm" data-act="addPay">Add payment method</button></p>'}
+ if(tab==="chats"){var cts=await q(sb.from("threads").select("*,coaches(name,title,photo_url)").order("last_at",{ascending:false}));h+=chList(cts)}
  if(tab==="reqs"){var rq=await q(sb.from("requests").select("*,coaches(name)").order("id",{ascending:false}));
   h+=rq.length?rq.map(function(r){return'<div class="card" style="margin-bottom:10px"><b>'+esc(r.name)+" → "+esc(r.coaches&&r.coaches.name)+'</b><span class="m">WhatsApp: '+esc(r.whatsapp)+" · Level: "+esc(r.level)+"</span><span>"+esc(r.message)+"</span></div>"}).join(""):'<p class="m">No training requests yet.</p>'}
  return h+"</section>"}};
 async function route(){
- closeModal();stopHero();if(window.BD)BD.d=false;
+ closeModal();stopHero();stopChat();if(window.BD)BD.d=false;
  if(!configOk||!sb){$("#app").innerHTML='<section><div class="card"><h2>Almost ready</h2><p class="m">'+(!configOk?"Open <b>config.js</b> and paste your Supabase anon key between the quotes, then save and reload.":"The site could not load its database library. Check your internet connection and reload.")+"</p></div></section>";renderNav();return}
  var h=(location.hash||"#/").replace(/^#\/?/,"").split("/"),p=h[0]||"home",id=h[1];
  if(p==="courses")p="home";
@@ -367,7 +426,7 @@ async function route(){
  try{$("#app").innerHTML=await(PAGES[p]||PAGES.home)(id,h[2]);window.scrollTo(0,0);afterRender()}
  catch(e){$("#app").innerHTML='<section><div class="card"><b>Something went wrong</b><span class="m">'+esc(e&&e.message||e)+"</span></div></section>"}
  renderNav()}
-async function reload(){var y=window.scrollY;var h=(location.hash||"#/").replace(/^#\/?/,"").split("/"),p=h[0]||"home";try{stopHero();$("#app").innerHTML=await(PAGES[p]||PAGES.home)(h[1],h[2]);window.scrollTo(0,y);afterRender()}catch(e){toast(e.message||"Error")}}
+async function reload(){var y=window.scrollY;var h=(location.hash||"#/").replace(/^#\/?/,"").split("/"),p=h[0]||"home";try{stopHero();stopChat();$("#app").innerHTML=await(PAGES[p]||PAGES.home)(h[1],h[2]);window.scrollTo(0,y);afterRender()}catch(e){toast(e.message||"Error")}}
 function say(id,m){var e=$(id);if(e)e.textContent=m}
 async function doAuth(up){var em=$("#em").value.trim(),pw=$("#pw").value;say("#err","");if(!em||pw.length<6){say("#err","Enter your email and a password with 6 or more characters.");return}
  try{var r=up?await sb.auth.signUp({email:em,password:pw}):await sb.auth.signInWithPassword({email:em,password:pw});
@@ -433,7 +492,11 @@ async function bdSave(btn){
   BD.d=false;toast(msg);
   if(BD.isNew)location.hash="#/build/"+id;else reload()}
  catch(e){toast(e.message||"Could not save");btn.disabled=false}}
+document.addEventListener("keydown",function(e){if(e.target&&e.target.id==="cmt"&&e.key==="Enter"&&!e.shiftKey&&window.innerWidth>700){e.preventDefault();chSend()}});
+document.addEventListener("input",function(e){if(e.target&&e.target.id==="cmt"){e.target.style.height="auto";e.target.style.height=Math.min(120,e.target.scrollHeight)+"px"}});
+setInterval(function(){if(document.visibilityState==="visible")pollUnread()},20000);
 function afterRender(){if(document.getElementById("hb"))startHero();
+ if(CH.tid&&document.getElementById("msgs")){var bx=$("#msgs");bx.scrollTop=bx.scrollHeight;CH.timer=setInterval(chPoll,4000);chSeen()}
  if(document.getElementById("bd-pv")){bdThumb();bdPv();bdCk();bdEarn()}}
 document.addEventListener("input",function(e){var t=e.target;if(!t.classList||!t.classList.contains("bd-in"))return;
  if(t.classList.contains("ls-vid")){var s=t.parentNode.querySelector(".vs"),h=!!t.value.trim();s.textContent=h?"✓ Video linked":"No video yet";s.className="vs"+(h?" ok":"")}
@@ -465,9 +528,16 @@ document.addEventListener("click",async function(e){
  else if(a==="x")closeModal();
  else if(a==="book"){if(!user){modal('<h3>Sign in first</h3><p class="m">You need an account to send a booking request.</p><a class="btn" href="#/login" data-act="x">Sign in</a>');return}
   modal('<h3>Book '+esc(t.dataset.n)+'</h3><label>Your name<input id="bn"></label><label>WhatsApp number<input id="bp" inputmode="tel"></label><label>Level<select id="bl"><option>Beginner</option><option>Club player</option><option>Advanced</option></select></label><label>What do you want to work on?<textarea id="bm" rows="3"></textarea></label><p id="berr" class="bad"></p><div class="fl"><button class="btn" data-act="sendBook" data-i="'+esc(i)+'" data-n="'+esc(t.dataset.n)+'">Send request</button><button class="btn alt" data-act="x">Cancel</button></div>')}
+ else if(a==="msg"){if(!user){modal('<h3>Sign in first</h3><p class="m">You need an account to message a coach.</p><a class="btn" href="#/login" data-act="x">Sign in</a>');return}
+  if(isCoach()&&Number(i)===coachId){toast("That is your own profile");return}
+  modal('<h3>Message '+esc(t.dataset.n)+'</h3><label>Your name<input id="mn" value="'+esc((user.email||"").split("@")[0])+'"></label><label>Your message<textarea id="mt" rows="4" maxlength="2000" placeholder="Hi! I would like to ask about..."></textarea></label><p id="merr" class="bad"></p><div class="fl"><button class="btn" data-act="sendMsg" data-i="'+esc(i)+'">Send</button><button class="btn alt" data-act="x">Cancel</button></div>')}
+ else if(a==="sendMsg"){var mn=$("#mn").value.trim(),mt=$("#mt").value.trim();if(!mn||!mt){say("#merr","Enter your name and a message.");return}
+  t.disabled=true;try{var tid=await startChat(Number(i),mn,mt);closeModal();location.hash="#/chat/"+tid}catch(er){t.disabled=false;say("#merr",er.message||"Could not send")}}
+ else if(a==="chatSend")chSend();
  else if(a==="sendBook"){var n=$("#bn").value.trim(),p=$("#bp").value.trim();if(!n||!p){say("#berr","Enter your name and WhatsApp number.");return}
   await q(sb.from("requests").insert({coach_id:Number(i),name:n,whatsapp:p,level:$("#bl").value,message:$("#bm").value}));
-  modal('<h3>Request sent</h3><div class="note">The coach will contact you on WhatsApp to agree a time.</div><a class="btn" target="_blank" rel="noopener" href="'+esc(wa("Hi Master64, I would like personal training with "+t.dataset.n+". My name is "+n+"."))+'">Message us on WhatsApp</a> <button class="btn alt" data-act="x">Close</button>')}
+  var ctid=null;try{ctid=await startChat(Number(i),n,"Personal training request\nLevel: "+$("#bl").value+"\nWhatsApp: "+p+($("#bm").value.trim()?"\n"+$("#bm").value.trim():""))}catch(er){}
+  modal('<h3>Request sent</h3><div class="note">'+(ctid?"Your coach will reply here in Messages. You will see a yellow dot on Messages when they do.":"The coach will contact you on WhatsApp to agree a time.")+'</div>'+(ctid?'<a class="btn" href="#/chat/'+ctid+'" data-act="x">Open chat</a> ':"")+'<a class="btn alt" target="_blank" rel="noopener" href="'+esc(wa("Hi Master64, I would like personal training with "+t.dataset.n+". My name is "+n+"."))+'">Message us on WhatsApp</a> <button class="btn alt" data-act="x">Close</button>')}
  else if(a==="dec"){var upd={status:v};
   if(v==="approved"){var o=await q(sb.from("orders").select("amount,item_id").eq("id",Number(i)).maybeSingle());var it=await q(sb.from("items").select("coach_id").eq("id",o.item_id).maybeSingle());var pct=30,cid=null,amt=Number(o.amount||0);
    if(it&&it.coach_id){var co=await q(sb.from("coaches").select("commission_pct").eq("id",it.coach_id).maybeSingle());cid=it.coach_id;pct=co&&co.commission_pct!=null?Number(co.commission_pct):30}

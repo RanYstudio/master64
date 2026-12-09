@@ -480,7 +480,7 @@ document.addEventListener("click",async function(e){
   await q(sb.from("coach_applications").insert({user_id:user.id,name:an,email:user.email,title:$("#at").value,fide_rating:Number($("#ar").value)||null,specialty:$("#as").value,bio:$("#ab").value,whatsapp:aw}));toast("Application sent");reload()}
  else if(a==="appDec"){var app=await q(sb.from("coach_applications").select("*").eq("id",Number(i)).maybeSingle());
   if(v==="approved"){var nc=await q(sb.from("coaches").insert({name:app.name,title:app.title,rating:app.fide_rating||0,specialty:app.specialty,bio:app.bio,rate:0,commission_pct:30,auto_publish:false,user_id:app.user_id}).select().single());
-   await q(sb.from("profiles").upsert({id:app.user_id,role:"coach",coach_id:nc.id}))}
+   var pr=await sb.from("profiles").select("role").eq("id",app.user_id).maybeSingle();await q(sb.from("profiles").upsert(pr.data&&pr.data.role==="admin"?{id:app.user_id,coach_id:nc.id}:{id:app.user_id,role:"coach",coach_id:nc.id}))}
   await q(sb.from("coach_applications").update({status:v}).eq("id",Number(i)));toast(v==="approved"?"Coach approved":"Rejected");reload()}
  else if(a==="bdSave")bdSave(t);
  else if(a==="bdAddLs"){var box=$("#bd-ls");box.insertAdjacentHTML("beforeend",bdLs({title:"Lesson "+(box.children.length+1),is_free:false,vid:""},box.children.length));bdNum();BD.dLs=true;bdBar()}
